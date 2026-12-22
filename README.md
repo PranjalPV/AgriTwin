@@ -85,7 +85,29 @@ flowchart LR
 
 ---
 
-## Machine-learning models
+## Yield evaluation on future years
+
+The FastAPI build uses a 32-tree Extra Trees regressor. The static browser demo and an API checkout without the temporal bundle retain the smaller, bundled Decision Tree. The API returns the actual model name with each prediction.
+
+Run from the repository root after installing the backend requirements.
+
+```sh
+python ml/validate_yield.py --build
+python ml/check_api.py
+```
+
+The first command trains on data through 2007 and selects the lowest mean absolute error (MAE) on 2008–2010 among Decision Tree, Random Forest and Extra Trees. It then refits the selected model and baseline on 24,478 records through 2010. Both are tested on the same 3,764 records from 2011–2013. Feature transformations are fitted on the training years only.
+
+| Model | MAE (hg/ha) | RMSE (hg/ha) | R² |
+| --- | ---: | ---: | ---: |
+| Decision Tree | 10,422.83 | 22,344.86 | 0.94615 |
+| Extra Trees | 9,117.90 | 18,464.61 | 0.96323 |
+
+MAE fell by 12.5%. These are historical, row-weighted results using observed input features. Multiple rows can share a country, crop and year. This test does not establish future accuracy for new regions or real farms. See [evaluation data](ml/yield_evaluation.json).
+
+The Render blueprint builds from the repository root. The faster command `python ml/validate_yield.py --restore` rebuilds the selected estimator, checks its MAE against the saved evaluation, and verifies all held-out predictions after serialization. The model file is generated locally during the build. Restart the API after replacing a bundle. The smaller browser demo keeps its original model to avoid shipping the full ensemble to clients.
+
+## Original models and random-split results
 
 | Task | Dataset | Model used | Result |
 |---|---|---|---|

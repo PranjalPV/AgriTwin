@@ -1,0 +1,45 @@
+{
+  "chosen": "Extra Trees",
+  "validation": [
+    {
+      "model": "Decision Tree",
+      "r2": 0.96183,
+      "mae": 9231.82,
+      "rmse": 18120.96
+    },
+    {
+      "model": "Random Forest",
+      "r2": 0.97187,
+      "mae": 8138.06,
+      "rmse": 15555.44
+    },
+    {
+      "model": "Extra Trees",
+      "r2": 0.97574,
+      "mae": 7690.12,
+      "rmse": 14447.0
+    }
+  ],
+  "results": [
+    {
+      "model": "Decision Tree",
+      "r2": 0.94615,
+      "mae": 10422.83,
+      "rmse": 22344.86
+    },
+    {
+      "model": "Extra Trees",
+      "r2": 0.96323,
+      "mae": 9117.9,
+      "rmse": 18464.61
+    }
+  ],
+  "train_size": 24478,
+  "test_size": 3764,
+  "test_years": [
+    2011,
+    2013
+  ],
+  "selection": "Lowest 2008-2010 MAE after training through 2007",
+  "units": "hg/ha"
+}
