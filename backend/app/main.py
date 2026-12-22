@@ -36,6 +36,7 @@ def meta():
             "recommendation": {"chosen": m["recommendation"]["chosen"], "results": m["recommendation"]["results"],
                                "test_size": m["recommendation"]["test_size"]},
             "yield": {"chosen": m["yield"]["chosen"], "results": m["yield"]["results"],
+                      "test_years": m["yield"].get("test_years"),
                       "test_size": m["yield"]["test_size"]},
         },
     }

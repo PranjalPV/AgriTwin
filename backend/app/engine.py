@@ -18,10 +18,18 @@ REC_FEATURES = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
 
 @lru_cache
 def _load():
+    bundle = MODELS / "temporal_yield.joblib"
+    metrics = json.loads((MODELS / "metrics.json").read_text())
+    if bundle.exists():
+        temporal = joblib.load(bundle)
+        predictor = temporal["model"]
+        metrics["yield"].update(temporal["scores"])
+    else:
+        predictor = joblib.load(MODELS / "yield_predictor.joblib")
     return {
         "rec": joblib.load(MODELS / "crop_recommender.joblib"),
-        "yield": joblib.load(MODELS / "yield_predictor.joblib"),
-        "metrics": json.loads((MODELS / "metrics.json").read_text()),
+        "yield": predictor,
+        "metrics": metrics,
         "profiles": json.loads((MODELS / "profiles.json").read_text()),
     }
 
@@ -67,6 +75,7 @@ def predict_yield(inp: SimulationInput) -> dict:
     bench = m["profiles"][inp.crop]["india_median_hg"]
     return {
         "hg_per_ha": round(hg, 1),
+        "model": m["metrics"]["yield"]["chosen"],
         "t_per_ha": round(hg / 10000, 2),
         "benchmark_t_per_ha": round(bench / 10000, 2),
         "ratio": round(hg / bench, 3) if bench else None,

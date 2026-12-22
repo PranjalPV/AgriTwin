@@ -54,7 +54,7 @@ export function YieldCard({ r, inputs }: { r: Result; inputs: Inputs }) {
   const better = y.ratio >= 1;
   const max = Math.max(y.t_per_ha, y.benchmark_t_per_ha) * 1.15;
   return (
-    <Card title={`Predicted yield · ${inputs.crop.replace(", paddy", "")}`} right={<Pill tone="info">Decision Tree</Pill>} delay={60}>
+    <Card title={`Predicted yield · ${inputs.crop.replace(", paddy", "")}`} right={<Pill tone="info">{y.model ?? "Decision Tree"}</Pill>} delay={60}>
       <div className="flex items-baseline gap-2">
         <span className="num text-[38px] leading-none text-bone">{y.t_per_ha.toFixed(2)}</span>
         <span className="text-bone/50 text-[13px]">t / ha</span>

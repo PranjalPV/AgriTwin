@@ -6,4 +6,6 @@ __pycache__/
 .env
 .env.local
 backend/agritwin.db
+backend/models/temporal_yield.joblib
+backend/models/temporal_yield.tmp
 frontend/tsconfig.tsbuildinfo

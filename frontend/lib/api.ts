@@ -30,7 +30,7 @@ export type Result = {
     ideal: Record<string, number> | null;
     selected_crop_suitability: number | null;
   };
-  yield: { hg_per_ha: number; t_per_ha: number; benchmark_t_per_ha: number; ratio: number };
+  yield: { model?: string; hg_per_ha: number; t_per_ha: number; benchmark_t_per_ha: number; ratio: number };
   disease: { score: number; level: "Low" | "Moderate" | "High"; threats: { name: string; score: number; why: string; window: string }[] };
   twin: Twin;
 };
