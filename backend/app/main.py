@@ -21,7 +21,8 @@ app.add_middleware(CORSMiddleware, allow_origins=os.getenv("CORS_ORIGINS", "*").
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "gemini": bool(os.getenv("GEMINI_API_KEY")), "storage": store.backend_name()}
+    return {"status": "ok", "yield_model": engine.metrics()["yield"]["chosen"],
+            "gemini": bool(os.getenv("GEMINI_API_KEY")), "storage": store.backend_name()}
 
 
 @app.get("/api/meta")

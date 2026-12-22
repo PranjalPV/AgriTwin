@@ -6,7 +6,7 @@ services:
     name: agritwin-backend
     runtime: python
     plan: free
-    buildCommand: pip install -r backend/requirements.txt && python ml/validate_yield.py --restore
+    buildCommand: pip install -r backend/requirements.txt && python ml/check_api.py
     startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:

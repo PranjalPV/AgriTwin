@@ -87,7 +87,7 @@ flowchart LR
 
 ## Yield evaluation on future years
 
-The FastAPI build uses a 32-tree Extra Trees regressor. The static browser demo and an API checkout without the temporal bundle retain the smaller, bundled Decision Tree. The API returns the actual model name with each prediction.
+The FastAPI build uses a 32-tree Extra Trees regressor. The static browser demo retains the smaller, bundled Decision Tree. The API returns the actual model name with each prediction.
 
 Run from the repository root after installing the backend requirements.
 
@@ -105,7 +105,7 @@ The first command trains on data through 2007 and selects the lowest mean absolu
 
 MAE fell by 12.5%. These are historical, row-weighted results using observed input features. Multiple rows can share a country, crop and year. This test does not establish future accuracy for new regions or real farms. See [evaluation data](ml/yield_evaluation.json).
 
-The Render blueprint builds from the repository root. The faster command `python ml/validate_yield.py --restore` rebuilds the selected estimator, checks its MAE against the saved evaluation, and verifies all held-out predictions after serialization. The model file is generated locally during the build. Restart the API after replacing a bundle. The smaller browser demo keeps its original model to avoid shipping the full ensemble to clients.
+The Render blueprint builds from the repository root. The faster command `python ml/validate_yield.py --restore` rebuilds the selected estimator, checks its MAE against the saved evaluation, and verifies all held-out predictions after serialization. The API loads the checksum-verified release parts in `backend/models/temporal` by default. An explicitly rebuilt `temporal_yield.joblib` overrides these parts locally. The Render build smoke-tests the bundled estimator without retraining it. Restart the API after replacing a bundle. The smaller browser demo keeps its original model to avoid shipping the full ensemble to clients.
 
 ## Original models and random-split results
 

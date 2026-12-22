@@ -1,6 +1,8 @@
 """Core simulation: ML predictions + disease risk + digital-twin state."""
 from __future__ import annotations
 
+import hashlib
+import io
 import json
 import math
 from functools import lru_cache
@@ -21,11 +23,16 @@ def _load():
     bundle = MODELS / "temporal_yield.joblib"
     metrics = json.loads((MODELS / "metrics.json").read_text())
     if bundle.exists():
+        # Optional locally retrained override, produced by ml/validate_yield.py.
         temporal = joblib.load(bundle)
-        predictor = temporal["model"]
-        metrics["yield"].update(temporal["scores"])
     else:
-        predictor = joblib.load(MODELS / "yield_predictor.joblib")
+        # Use the released weights even when only the backend directory is deployed.
+        raw = b"".join(p.read_bytes() for p in sorted((MODELS / "temporal").glob("part-*")))
+        if hashlib.sha256(raw).hexdigest() != "d793212789b025f7e1227bd3b1ddbf9733696e2f25cae76b915dd55ce28cff9c":
+            raise RuntimeError("Missing or corrupt Extra Trees model")
+        temporal = joblib.load(io.BytesIO(raw))
+    predictor = temporal["model"]
+    metrics["yield"].update(temporal["scores"])
     return {
         "rec": joblib.load(MODELS / "crop_recommender.joblib"),
         "yield": predictor,
